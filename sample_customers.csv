@@ -1,0 +1,5 @@
+account_name,contact_name,contact_email,plan_name,logins_4w_ago,logins_last_week,open_bugs,csat,payment_overdue_days,days_to_renewal,bug_titles
+Northstar Analytics,Maya Chen,maya@example.com,Enterprise,145,38,4,2,18,24,SSO login failures|Dashboard exports time out|Alerts delayed|Role permissions inconsistent
+BrightPath Retail,Jordan Lee,jordan@example.com,Growth,90,58,2,3,0,75,Inventory sync lag|Mobile checkout crash
+Cedar Labs,Sam Patel,sam@example.com,Enterprise,110,104,0,5,0,150,
+Atlas Freight,Taylor Brooks,taylor@example.com,Growth,64,40,1,4,42,55,EDI connection drops
