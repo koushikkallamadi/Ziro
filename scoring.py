@@ -57,5 +57,8 @@ def analyze(row, resolved_bugs=0):
     if row.payment_overdue_days > 0: factors.append(f"Payment is {int(row.payment_overdue_days)} days overdue; confirm billing context with the account owner.")
     if row.days_to_renewal <= 30: factors.append("Renewal is within 30 days, increasing the urgency of outreach.")
     cause = " ".join(factors[:2]) or "No major warning signal stands out; continue routine monitoring."
-    actions = ["Open an urgent CSM task to review the account signals and assign owners to open issues.", "Offer an executive review to align on outcomes and recovery priorities.", "Send a personalized check-in (draft below) and confirm the customer's preferred next step."]
-    return {"health_score":score,"risk":risk,"login_drop":drop,"engagement_points":engagement,"support_points":support,"csat_points":csat,"billing_points":billing,"renewal_points":renewal,"effective_bugs":bugs,"root_cause":cause,"actions":actions}
+    priority = "Urgent" if risk == "Critical" else "High" if risk == "Medium" else "Routine"
+    task_phrase = "urgent CSM task" if priority == "Urgent" else f"{priority.lower()}-priority CSM task"
+    article = "an" if task_phrase.startswith("urgent") else "a"
+    actions = [f"Open {article} {task_phrase} to review the account signals and assign owners to open issues.", "Offer an executive review to align on outcomes and recovery priorities.", "Send a personalized check-in (draft below) and confirm the customer's preferred next step."]
+    return {"health_score":score,"risk":risk,"login_drop":drop,"engagement_points":engagement,"support_points":support,"csat_points":csat,"billing_points":billing,"renewal_points":renewal,"effective_bugs":bugs,"root_cause":cause,"actions":actions,"priority":priority}
